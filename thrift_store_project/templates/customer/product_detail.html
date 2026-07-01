@@ -1,0 +1,115 @@
+{% extends 'customer/customer_base.html' %}
+
+{% block content %}
+
+<main class="container mt-5"> 
+    <section class="row justify-content-center align-items-center">
+        <!-- Product Image -->
+        <article class="col-lg-5 col-md-6 col-12">
+            <div class="product-image-box text-center p-4 shadow-lg rounded">
+                <img src="{{ product.image.url }}" class="img-fluid rounded" alt="Product Image">
+            </div>
+        </article>
+
+        <!-- Product Details -->
+        <article class="col-lg-5 col-md-6 col-12 mt-4 mt-md-0">
+            <div class="product-info p-4 shadow-sm bg-light rounded">
+                <h2 class="text-uppercase text-center text-md-start">{{ product.name }}</h2>
+                <p class="text-muted text-center text-md-start">{{ product.description }}</p>
+                <p class="text-muted text-center text-md-start">Seller:<strong> {{ product.seller.name }}</strong></p>
+                
+                <!-- Price Section -->
+                <div class="price mt-3 text-center text-md-start">
+                    <strong class="text-success">
+                        {% if product.discount_price %}
+                            <del class="text-danger fs-5">${{ product.price }}</del> 
+                            <span class="fs-4">${{ product.discount_price }}</span>
+                        {% else %}
+                            <span class="fs-4">${{ product.price }}</span>
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <!-- Stock Quantity -->
+                <div class="stock mt-2 text-center text-md-start">
+                    <span class="text-black fs-5">Stock Available: <strong class="text-primary">{{ product.stock }}</strong></span>
+                </div>
+
+                <!-- Add to Cart Form -->
+                <div class="mt-4 text-center text-md-start">
+                    {% if product.stock > 0 %}
+                        <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm px-4 py-2">
+                                <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+                            </button>
+                        </form>
+                    {% else %}
+                        <button class="btn btn-secondary btn-lg shadow-sm px-4 py-2" disabled>
+                            Out of Stock
+                        </button>
+                    {% endif %}
+                </div>
+
+                <!-- Add to Wishlist Form -->
+                <div class="mt-3 text-center text-md-start">
+                    <form method="POST" action="{% url 'add_to_wishlist' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger btn-lg shadow-sm px-4 py-2">
+                            <i class="fas fa-heart me-2"></i> Add to Wishlist
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mt-3 text-center text-md-start">
+                    <a href="{% url 'chat' %}" class="btn btn-info btn-lg shadow-sm px-4 py-2">
+                        <i class="fas fa-comments me-2"></i> Chat with Seller
+                    </a>
+                </div>
+                
+            </div>
+        </article>
+    </section>
+</main>
+
+
+<!-- Custom Styles -->
+<style>
+    .product-image-box {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-info {
+        background: #fff;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-size: 18px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        transform: scale(1.05);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .product-info {
+            text-align: center;
+        }
+        .btn-primary {
+            width: 100%;
+        }
+    }
+</style>
+
+{% endblock %}

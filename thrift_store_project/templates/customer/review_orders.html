@@ -1,0 +1,30 @@
+{% extends 'customer/customer_base' %}
+
+
+
+{% block content %}
+  <h2>All Reviews</h2>
+
+  {% if reviews %}
+    <div>
+      {% for review in reviews %}
+        <div>
+          <p><strong>Product:</strong> {{ review.order.product.name }}</p>
+          <p><strong>Customer:</strong> {{ review.customer.name }}</p>
+          <p><strong>Rating:</strong> {{ review.rating }} Stars</p>
+          <p><strong>Review:</strong> {{ review.review_text }}</p>
+          <p><strong>Created at:</strong> {{ review.created_at }}</p>
+
+          <!-- Delete button for review -->
+          <form method="POST" action="{% url 'delete_review' review.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete Review</button>
+          </form>
+          <hr>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No reviews available.</p>
+  {% endif %}
+{% endblock %}

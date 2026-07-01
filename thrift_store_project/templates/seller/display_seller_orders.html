@@ -1,0 +1,86 @@
+{% extends 'seller/seller_base.html' %}
+
+{% block content %}
+<main class="container">
+    <h2 class="text-center">Orders for Your Products</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                    <th>Delivery Agent</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ order.user.name }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>${{ order.total_amount }}</td>
+                    <td>{{ order.payment_method }}</td>
+                    <td>
+                        {% if order.status == 'Delivered & Reviewed' or order.status == 'Delivered' or order.status == 'Reviewed' %}
+                            Delivered
+                        {% else %}
+                            {{ order.status }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="post" action="{% url 'assign_delivery_agent' order.id %}">
+                            {% csrf_token %}
+                            <select name="deliveryboy" {% if order.deliveryboy %}disabled{% endif %}>
+                                <option value="">Select Agent</option>
+                                {% for agent in delivery_agents %}
+                                <option value="{{ agent.id }}" {% if order.deliveryboy == agent %}selected{% endif %}>
+                                    {{ agent.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" {% if order.deliveryboy %}disabled{% endif %}>Assign</button>
+                        </form>
+                    </td>                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<style>
+    main {
+        width: 90%;
+        max-width: 1200px;
+        margin: 20px auto;
+    }
+    .table-container {
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: center;
+    }
+    th {
+        background-color: lightgray;
+    }
+    @media (max-width: 600px) {
+        th, td {
+            padding: 6px;
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+
+<main class="container mt-4">
+    <h2 class="text-center mb-4 text-info fw-bold">Delivery Agent Management</h2>
+
+    <div class="table-responsive shadow-lg p-3 bg-white rounded">
+        <table class="table table-hover table-bordered align-middle custom-table">
+            <thead class="text-center text-white">
+                <tr>
+                    <th>No.</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>Image</th>
+                    <th>Status</th>
+                    <th>Assign to Seller</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                {% for delivery_agent in delivery_agents %}
+                <tr class="align-middle">
+                    <td class="fw-bold">#{{ forloop.counter }}</td>
+                    <td>{{ delivery_agent.username }}</td>
+                    <td>{{ delivery_agent.name }}</td>
+                    <td>{{ delivery_agent.email }}</td>
+                    <td>{{ delivery_agent.address }}</td>
+                    <td>{{ delivery_agent.phone }}</td>
+                    <td>
+                        {% if delivery_agent.image %}
+                            <img src="{{ delivery_agent.image.url }}" alt="delivery_agent Image" class="rounded-circle border border-secondary shadow-sm" width="50">
+                        {% else %}
+                            <span class="text-muted">No Image</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if delivery_agent.delivery_id.is_active %}
+                            <span class="badge status-badge bg-success">Approved</span>
+                        {% else %}
+                            <span class="badge status-badge bg-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                
+                        <td>
+                            {% if delivery_agent.delivery_id.is_active %}
+                                <form method="POST" action="{% url 'assign_seller' delivery_agent.id %}">
+                                    {% csrf_token %}
+                                    <select name="seller_id" class="form-select wide-select" {% if delivery_agent.seller %}disabled{% endif %}>
+                                        <option value="" disabled selected>Select Seller</option>
+                                        {% for seller in sellers %}
+                                            <option value="{{ seller.id }}" {% if delivery_agent.seller and delivery_agent.seller.id == seller.id %}selected{% endif %}>
+                                                {{ seller.name }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if delivery_agent.seller %}
+                                        <button type="button" class="btn btn-success btn-sm mt-1">Assigned</button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-primary btn-sm mt-1">Assign</button>
+                                    {% endif %}
+                                </form>
+                            {% else %}
+                                <span class="text-muted">Not Approved</span>
+                            {% endif %}
+                        </td>
+                        
+
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            {% if not delivery_agent.delivery_id.is_active %}
+                                <a href="{% url 'approve_delivery' delivery_agent.id %}" class="btn custom-btn btn-approve">
+                                    <i class="bi bi-check-circle"></i> Approve
+                                </a>
+                                <a href="{% url 'reject_delivery' delivery_agent.id %}" class="btn custom-btn btn-reject">
+                                    <i class="bi bi-x-circle"></i> Reject
+                                </a>
+                            {% else %}
+                                <a href="{% url 'delete_delivery' delivery_agent.id %}" class="btn custom-btn btn-delete">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            {% endif %}
+                        </div>
+                    </td>                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<style>
+    .wide-select {
+        width: 200px;
+    }
+
+    .custom-table {
+        border-collapse: collapse;
+        width: 100%;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(15px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+    }
+
+    .custom-table thead tr {
+        background: linear-gradient(45deg, #ff7e5f, #feb47b);
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .custom-table tbody tr {
+        transition: all 0.3s ease-in-out;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.9);
+        transform: scale(1.01);
+        transition: 0.3s;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 20px;
+        box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .custom-btn {
+        font-weight: bold;
+        border-radius: 20px;
+        padding: 6px 12px;
+        font-size: 14px;
+        transition: all 0.3s ease-in-out;
+        text-transform: uppercase;
+        border: none;
+    }
+
+    .btn-approve {
+        background: linear-gradient(45deg, #28a745, #68d391);
+        color: white;
+    }
+
+    .btn-reject {
+        background: linear-gradient(45deg, #dc3545, #e57373);
+        color: white;
+    }
+
+    .btn-delete {
+        background: linear-gradient(45deg, #6f42c1, #9575cd);
+        color: white;
+    }
+
+    .custom-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .custom-table thead {
+            display: none;
+        }
+
+        .custom-table, .custom-table tbody, .custom-table tr, .custom-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .custom-table tr {
+            margin-bottom: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px;
+        }
+
+        .custom-table td {
+            text-align: right;
+            padding: 8px;
+            position: relative;
+        }
+    }
+</style>
+
+{% endblock %}

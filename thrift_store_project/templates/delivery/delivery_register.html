@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+<div class="d-flex justify-content-center mt-2">
+    <div class="w-50">
+        {% for message in messages %}
+        <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} text-center py-2 px-3 small alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-bs-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="site-blocks-cover inner-page" style="background-image: url('{% static "images/hero_2.jpg" %}'); background-repeat: no-repeat; background-size: cover; background-position: center;" data-aos="fade">
+    <div class="container">
+      <div class="row">
+      </div>
+    </div>
+</div>
+
+
+
+<div class="custom-border-bottom py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 mb-0"><a href="">Home</a> <span class="mx-2 mb-0">/</span> <strong class="text-black">Delivery Agent Registration</strong></div>
+      </div>
+    </div>
+</div>
+
+<div class="site-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h2 class="h3 mb-3 text-black">Deliver Agent Registration</h2>
+        </div>
+        <div class="col-md-7">
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="p-3 p-lg-5 border">
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="username" class="text-black">Username <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="name" class="text-black">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="email" class="text-black">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" 
+                                title="Enter a valid email address (example@example.com)" 
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="phone" class="text-black">Phone Number <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="phone" name="phone" 
+                                pattern="[0-9]{10}" 
+                                title="Enter a 10-digit phone number" 
+                                maxlength="10" 
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="address" class="text-black">Address <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="address" name="address" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="password" class="text-black">Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-12">
+                            <label for="image" class="text-black">Profile Image</label>
+                            <input type="file" class="form-control" id="image" name="image" required>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-12">
+                            <input type="submit" class="btn btn-primary btn-lg btn-block" value="Register">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-5 ml-auto">
+            <div class="p-4 border mb-3">
+              <a href="{% url 'view_login' %}"><span class="d-block text-info h6 text-uppercase">Login </span></a>
+              <p class="mb-0">Already a member ? Please login here.</p>
+            </div>
+
+            <div class="p-4 border mb-3">
+                <a href="{% url 'customer_register' %}"><span class="d-block text-primary h6 text-uppercase">Customer</span></a>
+                <p class="mb-0">Not a customer  ? Please register here.</p>
+              </div>
+
+            <div class="p-4 border mb-3">
+              <a href="{% url 'seller_register' %}"><span class="d-block text-primary h6 text-uppercase">Seller</span></a>
+              <p class="mb-0">Not a seller ? Please register here.</p>
+            </div>
+           
+            {% comment %} <div class="p-4 border mb-3">
+                <a href="{% url 'support_register' %}"><span class="d-block text-primary h6 text-uppercase">Support</span></a>
+                <p class="mb-0">Not a support ? Please register here.</p>
+            </div> {% endcomment %}
+        </div>
+     
+    </div>
+</div>
+
+
+
+{% endblock %}
+

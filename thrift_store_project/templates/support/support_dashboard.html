@@ -1,0 +1,79 @@
+{% extends 'support/support_base.html' %}
+
+{% block content %}
+<main class="container mt-4">
+    <h2 class="text-center mb-4 fw-bold">Support Agent Dashboard</h2>
+
+    <div class="row g-4 justify-content-center">
+        <!-- Pending Deliveries -->
+        <div class="col-md-5">
+            <div class="card card-custom bg-primary text-white shadow-lg border-0 rounded-4">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-box-open fa-3x mb-3"></i>
+                    <h5 class="card-title">Pending Deliveries</h5>
+                    <p class="display-5 fw-bold">{{ pending_orders }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Deliveries -->
+        <div class="col-md-5">
+            <div class="card card-custom bg-success text-white shadow-lg border-0 rounded-4">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-check-circle fa-3x mb-3"></i>
+                    <h5 class="card-title">Completed Deliveries</h5>
+                    <p class="display-5 fw-bold">{{ completed_orders }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assigned Customers -->
+        <div class="col-md-5">
+            <div class="card card-custom bg-warning text-dark shadow-lg border-0 rounded-4">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <h5 class="card-title">Assigned Customers</h5>
+                    <p class="display-5 fw-bold">{{ assigned_customers }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assigned Customer Orders -->
+        <div class="col-md-5">
+            <div class="card card-custom bg-info text-white shadow-lg border-0 rounded-4">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                    <h5 class="card-title">Assigned Customer Orders</h5>
+                    <p class="display-5 fw-bold">{{ assigned_orders }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main><br><br>
+
+<style>
+    .card-custom {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card-custom:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card i {
+        opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+        .col-md-5 {
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- FontAwesome for Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+{% endblock %}
+

@@ -1,0 +1,142 @@
+{% extends 'delivery/delivery_base.html' %}
+
+{% block content %}
+<main class="container mt-4">
+    <h2 class="text-center mb-4 fw-bold">Delivery Agent Dashboard</h2>
+
+    <div class="row g-4">
+        <!-- Total Orders -->
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="icon bg-info"><i class="fas fa-box"></i></div>
+                <div class="content">
+                    <h5>Total Orders</h5>
+                    <p class="count">{{ total_orders }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Deliveries -->
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="icon bg-success"><i class="fas fa-check-circle"></i></div>
+                <div class="content">
+                    <h5>Completed Deliveries</h5>
+                    <p class="count">{{ completed_orders }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Revenue -->
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="icon bg-primary"><i class="fas fa-dollar-sign"></i></div>
+                <div class="content">
+                    <h5>Total Revenue</h5>
+                    <p class="count">${{ total_revenue }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order List -->
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+            <h4 class="mb-3">Latest Assigned Order</h4>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>No.</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Total Amount</th>
+                            <th>Payment Method</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if orders %}
+                        <tr>
+                            <td>1</td>
+                            <td>{{ orders.0.user.name }}</td>
+                            <td>{{ orders.0.product.name }}</td>
+                            <td>{{ orders.0.quantity }}</td>
+                            <td>${{ orders.0.total_amount }}</td>
+                            <td>{{ orders.0.payment_method }}</td>
+                            <td>
+                                <span class="badge {% if orders.0.status == 'Delivered' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                                    {{ orders.0.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">No assigned orders yet.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>    
+</main>
+
+<style>
+    main {
+        max-width: 1200px;
+        margin: auto;
+    }
+    .dashboard-card {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+    .dashboard-card .icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+        margin-right: 15px;
+    }
+    .dashboard-card .content {
+        flex: 1;
+    }
+    .dashboard-card .count {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+    @media (max-width: 600px) {
+        .table {
+            font-size: 14px;
+        }
+        .dashboard-card {
+            flex-direction: column;
+            text-align: center;
+        }
+        .dashboard-card .icon {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+<!-- FontAwesome for icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+{% endblock %}

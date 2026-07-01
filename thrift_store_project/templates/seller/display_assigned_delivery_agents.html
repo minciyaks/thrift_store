@@ -1,0 +1,99 @@
+{% extends 'seller/seller_base.html' %}
+
+{% block content %}
+<main class="container">
+    <h2 class="heading">Assigned Delivery Agents</h2>
+    <div class="table-wrapper">
+        <table class="delivery-agents-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agent in delivery_agents %}
+                <tr>
+                    <td>#{{ forloop.counter }}</td>
+                    <td>{{ agent.username }}</td>
+                    <td>{{ agent.name }}</td>
+                    <td>{{ agent.email }}</td>
+                    <td>{{ agent.address }}</td>
+                    <td>{{ agent.phone }}</td>
+                    <td>
+                        {% if agent.image %}
+                            <img src="{{ agent.image.url }}" alt="Agent Image" class="agent-image">
+                        {% else %}
+                            No Image
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">No delivery agents assigned.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<style>
+    main {
+        width: 90%;
+        max-width: 1200px;
+        margin: 30px auto;
+    }
+
+    .heading {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .delivery-agents-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+    }
+
+    .agent-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+        th, td {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .agent-image {
+            width: 40px;
+            height: 40px;
+        }
+    }
+</style>
+{% endblock %}

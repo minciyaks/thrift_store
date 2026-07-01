@@ -1,0 +1,144 @@
+{% extends 'customer/customer_base.html' %}
+{% load static %}
+{% block content %}
+<div class="site-blocks-cover inner-page" data-aos="fade">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 ml-auto order-md-2 align-self-start">
+          <div class="site-block-cover-content">
+          <h2 class="sub-title">#New Summer Collection 2019</h2>
+          <h1>Arrivals Sales</h1>
+          <p><a href="#" class="btn btn-black rounded-0">Shop Now</a></p>
+          </div>
+        </div>
+        <div class="col-md-6 order-1 align-self-end">
+          <img src="{% static 'images/model_4.png' %}" alt="Image" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-border-bottom py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 mb-0"><a href="">Home</a> <span class="mx-2 mb-0">/</span> <strong class="text-black">Shop</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-md-9 order-1">
+          <div class="row align">
+            <div class="col-md-12 mb-5">
+              <div class="float-md-left"><h2 class="text-black h5">Shop All</h2></div>
+              <div class="d-flex">
+                <div class="dropdown mr-1 ml-md-auto">
+                  <button type="button" class="btn btn-white btn-sm dropdown-toggle px-4" id="dropdownMenuOffset" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Latest
+                  </button>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuOffset">
+                    <a class="dropdown-item" href="#">Men</a>
+                    <a class="dropdown-item" href="#">Women</a>
+                    <a class="dropdown-item" href="#">Children</a>
+                  </div>
+                </div>
+                <div class="btn-group">
+                  <button type="button" class="btn btn-white btn-sm dropdown-toggle px-4" id="dropdownMenuReference" data-toggle="dropdown">Reference</button>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuReference">
+                    <a class="dropdown-item" href="#">Relevance</a>
+                    <a class="dropdown-item" href="#">Name, A to Z</a>
+                    <a class="dropdown-item" href="#">Name, Z to A</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#">Price, low to high</a>
+                    <a class="dropdown-item" href="#">Price, high to low</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-5">
+
+            <div class="container mt-4">
+                <div class="row">
+                    {% for product in products %}
+                    <div class="col-lg-6 col-md-6 item-entry mb-4">
+                        <a href="{% url 'product_detail' product.id %}" class="product-item md-height bg-gray d-block">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+                        </a>
+                        <h2 class="item-title">
+                            <a href="{% url 'product_detail' product.id %}">{{ product.name }}</a>
+                        </h2>
+                        <strong class="item-price">
+                            {% if product.price < product.stock %}
+                                ${{ product.price }}
+                            {% else %}
+                                <del>${{ product.price }}</del> ${{ product.price|floatformat:2 }}
+                            {% endif %}
+                        </strong>
+                        {% if product.stock > 0 %}
+                        <div class="star-rating">
+                            <span class="icon-star2 text-warning"></span>
+                            <span class="icon-star2 text-warning"></span>
+                            <span class="icon-star2 text-warning"></span>
+                            <span class="icon-star2 text-warning"></span>
+                            <span class="icon-star2 text-warning"></span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 text-center">
+              <div class="site-block-27">
+                <ul>
+                  <li><a href="#">&lt;</a></li>
+                  <li class="active"><span>1</span></li>
+                  <li><a href="#">2</a></li>
+                  <li><a href="#">3</a></li>
+                  <li><a href="#">4</a></li>
+                  <li><a href="#">5</a></li>
+                  <li><a href="#">&gt;</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 order-2 mb-5 mb-md-0">
+            <div class="border p-4 rounded mb-4">
+                <h3 class="mb-3 h6 text-uppercase text-black d-block">Categories</h3>
+                <form action="{% url 'product_search' %}" method="get">
+                    <div class="form-group mb-2 mb-md-0 mr-md-2">
+                        <select name="category" class="form-control">
+                            <option value="">All Categories</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.category }}" {% if category == cat.category %}selected{% endif %}>{{ cat.category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-black mt-2 w-100">Filter</button>
+                </form>
+            </div>
+        
+            <div class="border p-4 rounded mb-4">
+                <h3 class="mb-3 h6 text-uppercase text-black d-block">Sort by Price</h3>
+                <form action="{% url 'product_search' %}" method="get">
+                    <div class="form-group mb-2 mb-md-0 mr-md-2">
+                        <select name="price_range" class="form-control">
+                            <option value="">Price Range</option>
+                            <option value="low_to_high" {% if price_range == "low_to_high" %}selected{% endif %}>Low to High</option>
+                            <option value="high_to_low" {% if price_range == "high_to_low" %}selected{% endif %}>High to Low</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-black mt-2 w-100">Sort</button>
+                </form>
+            </div>
+        </div>        
+    </div>
+  </div>
+
+{% endblock %}

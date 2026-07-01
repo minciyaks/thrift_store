@@ -1,0 +1,184 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+
+<main class="container mt-4">
+    <h2 class="text-center mb-4 text-info fw-bold">Customer Management</h2>
+
+    <div class="table-responsive shadow-lg p-3 bg-white rounded">
+        <table class="table table-hover table-bordered align-middle custom-table">
+            <thead class="text-center text-white">
+                <tr>
+                    <th>No.</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Phone</th>
+                    <th>Image</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                {% for customer in customers %}
+                <tr class="align-middle">
+                    <td class="fw-bold">#{{ forloop.counter }}</td>
+                    <td>{{ customer.username }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.address }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>
+                        {% if customer.image %}
+                            <img src="{{ customer.image.url }}" alt="Customer Image" class="rounded-circle border border-secondary shadow-sm" width="50">
+                        {% else %}
+                            <span class="text-muted">No Image</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if customer.customer_id.is_active %}
+                            <span class="badge status-badge bg-success">Approved</span>
+                        {% else %}
+                            <span class="badge status-badge bg-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex justify-content-center gap-2">
+                            {% if  customer.customer_id.is_active %}
+                                {% comment %} <a href="{% url 'approve_customer' customer.id %}" class="btn custom-btn btn-approve">
+                                    <i class="bi bi-check-circle"></i> Approve
+                                </a>
+                                <a href="{% url 'reject_customer' customer.id %}" class="btn custom-btn btn-reject">
+                                    <i class="bi bi-x-circle"></i> Reject
+                                </a>
+                            {% else %} {% endcomment %}
+                                <a href="{% url 'delete_customer' customer.id %}" class="btn custom-btn btn-delete">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            {% endif %}
+                        </div>
+                    </td>                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<style>
+    /* Glassmorphic Table Design */
+    .custom-table {
+        border-collapse: collapse;
+        width: 100%;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .custom-table thead tr {
+        background: linear-gradient(45deg, #ff7e5f, #feb47b);
+        color: black;
+    }
+
+    .custom-table tbody tr {
+        transition: all 0.3s ease-in-out;
+        color: black;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.8);
+        transform: scale(1.02);
+        transition: 0.3s;
+        color: black;
+    }
+
+    /* Status Badges */
+    .status-badge {
+        padding: 8px 15px;
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 20px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Custom Buttons */
+    .custom-btn {
+        font-weight: bold;
+        border-radius: 25px;
+        padding: 8px 16px;
+        font-size: 14px;
+        transition: all 0.3s ease-in-out;
+        text-transform: uppercase;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        border: none;
+    }
+
+    .btn-approve {
+        background: linear-gradient(45deg, #4CAF50, #8BC34A);
+        color: white;
+    }
+
+    .btn-reject {
+        background: linear-gradient(45deg, #f44336, #e57373);
+        color: white;
+    }
+
+    .btn-delete {
+        background: linear-gradient(45deg, #673AB7, #9575CD);
+        color: white;
+    }
+
+    .custom-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .custom-table thead {
+            display: none;
+        }
+
+        .custom-table, .custom-table tbody, .custom-table tr, .custom-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .custom-table tr {
+            margin-bottom: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+        }
+
+        .custom-table td {
+            text-align: right;
+            padding: 10px;
+            position: relative;
+        }
+
+        .custom-table td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .custom-btn {
+            width: 100%;
+            display: block;
+            margin: 5px 0;
+        }
+    }
+</style>
+
+{% endblock %}

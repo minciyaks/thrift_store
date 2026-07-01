@@ -1,0 +1,67 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block content %}
+<main class="container">
+    <h2 class="text-center">All Orders</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Orders</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                  
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ order.user.name }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+                    <td>{{ order.payment_method }}</td>
+                    <td>{{ order.status }}</td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<style>
+    main {
+        width: 90%;
+        max-width: 1200px;
+        margin: 20px auto;
+    }
+    .table-container {
+        overflow-x: auto;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: center;
+    }
+    th {
+        background-color: lightgray;
+    }
+    @media (max-width: 600px) {
+        th, td {
+            padding: 6px;
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock %}

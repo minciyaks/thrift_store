@@ -1,0 +1,8 @@
+{% extends 'customer/customer_base.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+    <h2>Order Placed Successfully!</h2>
+    <p>Your order has been received. You will get updates soon.</p>
+    <a href="{% url 'customer_dashboard' %}" class="btn btn-primary">Back to Home</a>
+</div>
+{% endblock %}

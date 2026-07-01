@@ -1,0 +1,63 @@
+{% extends 'support/support_base.html' %}
+
+{% block content %}
+
+<main class="container mt-4">
+    <h2 class="text-center mb-4 text-info fw-bold">Reviews for Assigned Customers</h2>
+    <div class="table-responsive shadow-lg p-3 bg-white rounded">
+        <table class="table table-hover table-bordered align-middle custom-table">
+            <thead class="text-center text-white bg-dark">
+                <tr>
+                    <th>No.</th>
+                    <th>Customer Name</th>
+                    <th>Product</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>Review Date</th>
+                    <th>Reply</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                {% for data in reviews_data %}
+                    {% for review in data.reviews %}
+                    <tr class="align-middle">
+                        <td class="fw-bold">#{{ forloop.counter }}</td>
+                        <td>{{ review.customer.name }}</td>
+                        <td>{{ review.order.product.name }}</td>
+                        <td>{{ review.rating }} ⭐</td>
+                        <td>{{ review.review_text }}</td>
+                        <td>{{ review.created_at }}</td>
+                        <td>
+                            {% if review.support_reply %}
+                                <p class="text-success">{{ review.support_reply }}</p>
+                            {% else %}
+                                <form method="POST" action="{% url 'add_reply' review.id %}">
+                                    {% csrf_token %}
+                                    <textarea name="reply" class="form-control mb-2" placeholder="Add a reply"></textarea>
+                                    <button type="submit" class="btn btn-sm btn-primary">Reply</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">No reviews found for assigned customers.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+
+
+<style>
+
+    td{
+        color:black;
+    }
+    th{
+        color:black;
+    }
+</style>
+{% endblock %}

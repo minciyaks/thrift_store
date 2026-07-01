@@ -1,0 +1,72 @@
+{% extends 'delivery/delivery_base.html' %}
+
+{% block content %}
+
+
+<div class="container mt-5">
+    <h2 class="text-center">Assigned Orders</h2>
+    {% if orders %}
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered text-center">
+            <thead class="thead-dark">
+                <tr>
+                    <th>No.</th>
+                    <th>Customer Name</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Address</th>
+                    <th>Mobile</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ forloop.counter }}</td>
+                    <td>{{ order.user.name }}</td>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>{{ order.address }}</td>
+                    <td>{{ order.mobile }}</td>
+                    <td>${{ order.total_amount }}</td>
+                    <td>
+                        <strong class="{% if order.status == 'Delivered' %}text-success{% else %}text-warning{% endif %}">
+                            {{ order.status }}
+                        </strong>
+                    </td>
+                    <td>
+                        <form method="POST" action="{% url 'update_order_status' order.id %}">
+                            {% csrf_token %}
+                            <select name="status" class="form-control form-control-sm" {% if order.status == 'Delivered' %}disabled{% endif %}>
+                                <option value="Pending" {% if order.status == "Pending" %}selected{% endif %}>Pending</option>
+                                <option value="Out for Delivery" {% if order.status == "Out for Delivery" %}selected{% endif %}>Out for Delivery</option>
+                                <option value="Delivered" {% if order.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                            </select>
+
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" name="payment_verified"
+                                    {% if order.payment_verified or order.status == 'Delivered' %}disabled{% endif %}
+                                    {% if order.payment_verified %}checked{% endif %}>
+                                <label class="form-check-label" for="payment_verified">
+                                    Verify Payment
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-sm mt-2">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No orders assigned to you.</p>
+    {% endif %}
+</div>
+ 
+
+{% endblock %}
+

@@ -1,0 +1,77 @@
+{% extends 'customer/customer_base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">My Wishlist</h2>
+    <div class="row justify-content-center">
+        {% for item in wishlist_items %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card shadow-sm border-0 rounded">
+                <div class="image-container">
+                    <img src="{{ item.product.image.url }}" class="card-img-top" alt="Product Image">
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ item.product.name }}</h5>
+                    <p class="text-muted small">{{ item.product.description|truncatewords:10 }}</p>
+                    <strong class="text-success fs-5">${{ item.product.price }}</strong>
+
+                    <!-- Remove from Wishlist -->
+                    <form method="POST" action="{% url 'remove_from_wishlist' item.product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm mt-2 w-100">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </form>
+
+                    <!-- Add to Cart / Out of Stock -->
+                    <form method="POST" action="{% url 'add_to_cart' item.product.id %}">
+                        {% csrf_token %}
+                        {% if item.product.stock > 0 %}
+                            <button type="submit" class="btn btn-primary btn-sm mt-2 w-100">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        {% else %}
+                            <button class="btn btn-secondary btn-sm mt-2 w-100" disabled>
+                                Out of Stock
+                            </button>
+                        {% endif %}
+                    </form>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Your wishlist is empty.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    /* Make images the same size */
+    .image-container {
+        height: 200px; /* Fixed height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .image-container img {
+        max-height: 100%;
+        width: 100%;
+        object-fit: cover; /* Ensures images fill the container properly */
+    }
+
+    /* Ensure cards are uniform in size */
+    .card {
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: scale(1.05); /* Slight zoom effect on hover */
+    }
+</style>
+
+{% endblock %}
+
